@@ -191,6 +191,69 @@
       .icon-btn.handle:active { cursor: grabbing; }
       .empty-note { color: var(--muted); font-size: 0.92rem; margin: 12px 2px 0; }
 
+      /* ---------- mode submenu ---------- */
+      .mode-bar {
+        display: flex; align-items: center; gap: 12px;
+        border: 1.5px solid var(--accent); border-radius: 14px;
+        padding: 12px 14px; background: var(--surface-2);
+      }
+      .mode-current { min-width: 0; flex: 1; }
+      .mode-current strong { display: block; font-size: 1rem; line-height: 1.25; }
+      .mode-current span { color: var(--muted); font-size: 0.87rem; display: block; margin-top: 2px; }
+      .mode-menu { position: relative; flex: none; }
+      .mode-menu summary {
+        list-style: none; cursor: pointer; min-height: 44px;
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 1.5px solid var(--line); border-radius: 999px;
+        background: var(--surface); color: var(--ink);
+        font-weight: 800; font-size: 0.9rem; padding: 9px 15px;
+      }
+      .mode-menu summary::-webkit-details-marker { display: none; }
+      .mode-menu summary svg { width: 16px; height: 16px; transition: transform 0.15s ease; }
+      .mode-menu[open] summary svg { transform: rotate(180deg); }
+      .mode-menu-panel {
+        position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+        width: min(330px, calc(100vw - 64px));
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow); padding: 8px;
+        display: grid; gap: 4px;
+      }
+      .mode-option { position: relative; cursor: pointer; }
+      .mode-option input { position: absolute; inset: 0; margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none; background: transparent; border: none; }
+      .mode-option .mo-body {
+        display: block; border-radius: 11px; padding: 11px 12px 11px 38px; position: relative;
+      }
+      .mode-option .mo-body::before {
+        content: ""; position: absolute; left: 12px; top: 15px;
+        width: 16px; height: 16px; border-radius: 50%;
+        border: 2px solid var(--line); background: var(--surface);
+      }
+      .mode-option input:checked + .mo-body { background: var(--surface-2); }
+      .mode-option input:checked + .mo-body::before {
+        border-color: var(--accent);
+        background: radial-gradient(circle, var(--accent) 0 5px, var(--surface) 6px);
+      }
+      .mode-option input:focus-visible + .mo-body { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .mode-option strong { display: block; font-size: 0.95rem; }
+      .mode-option small { color: var(--muted); display: block; margin-top: 2px; font-size: 0.84rem; }
+      .format-card.is-disabled { opacity: 0.42; }
+      .format-card.is-disabled input { cursor: not-allowed; }
+      .part .no-preview {
+        width: 100%; max-width: 300px; padding: 26px 16px;
+        border: 2px dashed var(--line); border-radius: 10px;
+        color: var(--muted); font-size: 0.9rem; text-align: center;
+      }
+      .part .no-preview strong { color: var(--ink); display: block; margin-bottom: 4px; }
+      .progress-track {
+        height: 10px; border-radius: 999px; background: var(--surface-2);
+        overflow: hidden; margin: 0 0 16px;
+      }
+      .progress-track[hidden] { display: none; }
+      .progress-fill {
+        height: 100%; width: 0%; border-radius: 999px; background: var(--accent);
+        transition: width 0.2s ease;
+      }
+
       /* ---------- options ---------- */
       fieldset { border: none; margin: 0 0 18px; padding: 0; }
       fieldset:last-child { margin-bottom: 0; }
@@ -198,7 +261,7 @@
       .legend-hint { display: block; font-weight: 500; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
       .pills { display: flex; flex-wrap: wrap; gap: 8px; }
       .pill { position: relative; }
-      .pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      .pill input { position: absolute; inset: 0; margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none; background: transparent; border: none; }
       .pill span {
         display: inline-flex; align-items: center; gap: 7px;
         min-height: 44px; padding: 9px 16px;
@@ -210,7 +273,7 @@
       .format-cards { display: grid; gap: 8px; }
       @media (min-width: 560px) { .format-cards { grid-template-columns: repeat(3, 1fr); } }
       .format-card { position: relative; }
-      .format-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      .format-card input { position: absolute; inset: 0; margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none; background: transparent; border: none; }
       .format-card .fc-body {
         display: block; height: 100%;
         border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
@@ -235,7 +298,7 @@
       }
       .swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
       .swatch { position: relative; }
-      .swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      .swatch input { position: absolute; inset: 0; margin: 0; cursor: pointer; appearance: none; -webkit-appearance: none; background: transparent; border: none; }
       .swatch .sw {
         display: flex; flex-direction: column; align-items: center; gap: 5px;
         font-size: 0.8rem; font-weight: 700; color: var(--muted);
@@ -390,11 +453,11 @@
     <main class="wrap">
       <header class="intro">
         <h1>Junte várias imagens numa só, <span class="hl">bem longa</span>.</h1>
-        <p>Selecione prints ou fotos do celular, ajuste a ordem e gere uma única imagem comprida — na resolução original de cada foto, sem compressão.</p>
+        <p>Selecione prints ou fotos do celular, ajuste a ordem e gere uma única imagem comprida — na resolução original de cada foto, sem compressão e sem limite de altura: pode juntar 15, 40, 100 imagens numa só.</p>
         <div class="badges">
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18" opacity="0"/><path d="M8 3h8M8 21h8M12 3v18"/><path d="m8.5 6.5 3.5-3.5 3.5 3.5M8.5 17.5l3.5 3.5 3.5-3.5"/></svg>
-            Sem limite de quantidade
+            Sem limite nenhum · imagem única
           </span>
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -450,7 +513,39 @@
 
           <section class="card" aria-labelledby="options-title">
             <h2 id="options-title">Como juntar</h2>
-            <p class="sub">O padrão já é o de qualidade máxima: vertical, tamanho original e PNG.</p>
+            <p class="sub">O padrão já é o de qualidade máxima: sem limite, vertical, tamanho original e PNG.</p>
+
+            <fieldset>
+              <legend>Modo de geração</legend>
+              <div class="mode-bar">
+                <div class="mode-current">
+                  <strong id="mode-current-title">Sem limite · imagem única</strong>
+                  <span id="mode-current-desc">Junta quantas imagens quiser num arquivo só, sem dividir — mesmo passando de 15, 40 ou 100 prints.</span>
+                </div>
+                <details class="mode-menu" id="mode-menu">
+                  <summary aria-haspopup="true">
+                    Trocar modo
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="mode-menu-panel" role="group" aria-label="Escolher o modo de geração">
+                    <label class="mode-option">
+                      <input type="radio" name="mode" value="unlimited" checked />
+                      <span class="mo-body">
+                        <strong>Sem limite · imagem única</strong>
+                        <small>O arquivo é montado em fatias, então não existe teto de altura. Sai sempre em PNG, sem perda. Alguns apps podem não abrir imagens gigantes.</small>
+                      </span>
+                    </label>
+                    <label class="mode-option">
+                      <input type="radio" name="mode" value="parts" />
+                      <span class="mo-body">
+                        <strong>Original · em partes</strong>
+                        <small>O jeito antigo: se passar do tamanho que o navegador aceita numa imagem só, divide em parte 1, parte 2… — mais fácil de abrir e compartilhar.</small>
+                      </span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+            </fieldset>
 
             <fieldset>
               <legend>Direção</legend>
@@ -541,7 +636,9 @@
             </fieldset>
 
             <fieldset>
-              <legend>Formato do arquivo</legend>
+              <legend>Formato do arquivo
+                <span class="legend-hint" id="format-hint" hidden>No modo sem limite o arquivo sai sempre em PNG: é o formato que dá para montar em fatias, sem teto de tamanho e sem perda. JPEG e WebP voltam no modo original, em partes.</span>
+              </legend>
               <div class="format-cards">
                 <label class="format-card">
                   <input type="radio" name="format" value="png" checked />
@@ -635,6 +732,7 @@
         <div class="spinner" aria-hidden="true"></div>
         <h2 id="progress-title">Juntando as imagens…</h2>
         <p id="progress-status">Preparando</p>
+        <div class="progress-track" id="progress-track" hidden><div class="progress-fill" id="progress-fill"></div></div>
         <button type="button" class="btn" id="cancel-btn">Cancelar</button>
       </div>
     </div>
@@ -680,13 +778,16 @@
         function options() {
           var bg = radioValue("bg");
           if (bg === "custom") bg = $("bg-custom").value;
+          var mode = radioValue("mode") || "unlimited";
           return {
+            mode: mode,
             direction: radioValue("direction") || "vertical",
             fit: radioValue("fit") || "original",
             align: radioValue("align") || "center",
             gap: Math.max(0, Math.min(2000, parseInt($("gap-num").value, 10) || 0)),
             bg: bg,
-            format: radioValue("format") || "png"
+            /* sem limite só existe em PNG: é o formato montável em fatias */
+            format: mode === "unlimited" ? "png" : (radioValue("format") || "png")
           };
         }
         function nextFrame() {
@@ -945,20 +1046,31 @@
           $("sum-dims").textContent = fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px";
           $("sum-mp").textContent = mp.toFixed(1).replace(".", ",") + " MP";
           $("sum-format").textContent =
-            o.format === "png" ? "PNG · sem perda" : o.format.toUpperCase() + " · qualidade 100";
+            o.mode === "unlimited" ? "PNG · sem perda · imagem única"
+            : o.format === "png" ? "PNG · sem perda" : o.format.toUpperCase() + " · qualidade 100";
           $("action-big").textContent =
             items.length + (items.length === 1 ? " imagem" : " imagens") +
             " → " + fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px";
           $("action-small").textContent =
             mp.toFixed(1).replace(".", ",") + " MP · " +
-            (o.format === "png" ? "PNG sem perda" : o.format.toUpperCase() + " qualidade máxima");
+            (o.mode === "unlimited" ? "sem limite · PNG sem perda"
+              : o.format === "png" ? "PNG sem perda · modo em partes"
+              : o.format.toUpperCase() + " qualidade máxima · modo em partes");
 
           var parts = plannedParts(layout);
           var note = $("split-note");
-          if (parts > 1) {
+          if (o.mode === "unlimited" && parts > 1) {
+            note.hidden = false;
+            note.textContent = "No modo sem limite isso sai numa imagem única de " +
+              fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px, sem dividir e sem reduzir nada. " +
+              "Aviso: galeria, WhatsApp e Instagram têm limites próprios e podem não abrir ou reduzir " +
+              "uma imagem tão grande — para compartilhar, o modo original em partes (no submenu " +
+              "“Trocar modo”) costuma funcionar melhor. Como documento ou no computador, a imagem única abre normal.";
+          } else if (o.mode === "parts" && parts > 1) {
             note.hidden = false;
             note.textContent = "Essa junção passa do tamanho máximo que o navegador aceita numa imagem só, " +
-              "então ela sai em " + parts + " partes — todas na resolução original, sem reduzir nada.";
+              "então ela sai em " + parts + " partes — todas na resolução original, sem reduzir nada. " +
+              "Para sair numa imagem única, troque para o modo sem limite no submenu “Trocar modo”.";
           } else {
             note.hidden = true;
           }
@@ -1084,6 +1196,41 @@
           document.querySelectorAll('input[name="direction"], input[name="fit"], input[name="align"], input[name="bg"], input[name="format"]'),
           function (el) { el.addEventListener("change", renderPreview); }
         );
+
+        /* submenu do modo: sem limite (padrão) x original em partes */
+        function syncModeUI() {
+          var unlimited = (radioValue("mode") || "unlimited") === "unlimited";
+          $("mode-current-title").textContent = unlimited
+            ? "Sem limite · imagem única" : "Original · em partes";
+          $("mode-current-desc").textContent = unlimited
+            ? "Junta quantas imagens quiser num arquivo só, sem dividir — mesmo passando de 15, 40 ou 100 prints."
+            : "Se passar do tamanho que o navegador aceita numa imagem só, divide em parte 1, parte 2… na resolução original.";
+          $("format-hint").hidden = !unlimited;
+          Array.prototype.forEach.call(
+            document.querySelectorAll('input[name="format"]'),
+            function (el) {
+              var lock = unlimited && el.value !== "png";
+              el.disabled = lock;
+              el.closest(".format-card").classList.toggle("is-disabled", lock);
+              if (unlimited && el.value === "png") el.checked = true;
+            }
+          );
+        }
+        Array.prototype.forEach.call(
+          document.querySelectorAll('input[name="mode"]'),
+          function (el) {
+            el.addEventListener("change", function () {
+              syncModeUI();
+              $("mode-menu").open = false;
+              renderPreview();
+            });
+          }
+        );
+        document.addEventListener("click", function (ev) {
+          var menu = $("mode-menu");
+          if (menu.open && !menu.contains(ev.target)) menu.open = false;
+        });
+        syncModeUI();
         /* fundo personalizado vira um radio "custom" implícito */
         var customRadio = document.createElement("input");
         customRadio.type = "radio";
@@ -1267,6 +1414,365 @@
           return ranges;
         }
 
+        /* ============================================================
+           Modo sem limite: monta um PNG único em fatias (streaming).
+           A imagem final nunca é desenhada de uma vez — cada faixa de
+           linhas é renderizada num canvas pequeno, filtrada e escrita
+           direto no arquivo. Por isso não há teto de altura/largura:
+           o limite do canvas só vale para a fatia, não para o todo.
+           ============================================================ */
+        var crcTable = null;
+        function crc32Update(crc, bytes) {
+          if (!crcTable) {
+            crcTable = new Int32Array(256);
+            for (var n = 0; n < 256; n++) {
+              var c = n;
+              for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+              crcTable[n] = c;
+            }
+          }
+          crc = crc ^ -1;
+          for (var i = 0; i < bytes.length; i++) {
+            crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+          }
+          return crc ^ -1;
+        }
+        function writeU32BE(arr, offset, value) {
+          arr[offset] = (value >>> 24) & 0xff;
+          arr[offset + 1] = (value >>> 16) & 0xff;
+          arr[offset + 2] = (value >>> 8) & 0xff;
+          arr[offset + 3] = value & 0xff;
+        }
+        function pngChunk(type, data) {
+          var out = new Uint8Array(12 + data.length);
+          writeU32BE(out, 0, data.length);
+          for (var i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+          out.set(data, 8);
+          var crc = crc32Update(0, out.subarray(4, 8 + data.length));
+          writeU32BE(out, 8 + data.length, crc >>> 0);
+          return out;
+        }
+
+        /* Compressor zlib (formato que o PNG espera nos blocos IDAT).
+           Usa o CompressionStream nativo quando existe; sem ele, cai para
+           blocos "stored" (sem compressão): arquivo bem maior, mas válido
+           e ainda sem limite de tamanho. */
+        function createZlibWriter(onData) {
+          if (window.CompressionStream) {
+            var cs = new CompressionStream("deflate");
+            var writer = cs.writable.getWriter();
+            var reader = cs.readable.getReader();
+            var reading = (function pump() {
+              return reader.read().then(function (res) {
+                if (res.done) return undefined;
+                if (res.value && res.value.length) onData(res.value);
+                return pump();
+              });
+            })();
+            reading.catch(function () {});
+            return {
+              storedFallback: false,
+              write: function (bytes) { return writer.write(bytes); },
+              close: function () {
+                return writer.close().then(function () { return reading; });
+              },
+              abort: function () {
+                try { writer.abort(); } catch (e) {}
+                try { reader.cancel(); } catch (e) {}
+              }
+            };
+          }
+          var adlerA = 1, adlerB = 0;
+          onData(new Uint8Array([0x78, 0x01]));
+          return {
+            storedFallback: true,
+            write: function (bytes) {
+              var i = 0;
+              while (i < bytes.length) {
+                var blockEnd = Math.min(bytes.length, i + 5552);
+                for (; i < blockEnd; i++) {
+                  adlerA += bytes[i];
+                  adlerB += adlerA;
+                }
+                adlerA %= 65521;
+                adlerB %= 65521;
+              }
+              var offset = 0;
+              while (offset < bytes.length) {
+                var len = Math.min(65535, bytes.length - offset);
+                var head = new Uint8Array(5);
+                head[0] = 0;
+                head[1] = len & 0xff;
+                head[2] = (len >>> 8) & 0xff;
+                var nlen = (~len) & 0xffff;
+                head[3] = nlen & 0xff;
+                head[4] = (nlen >>> 8) & 0xff;
+                onData(head);
+                onData(bytes.subarray(offset, offset + len));
+                offset += len;
+              }
+              return Promise.resolve();
+            },
+            close: function () {
+              var tail = new Uint8Array(11);
+              tail[0] = 1; /* bloco final vazio */
+              tail[1] = 0; tail[2] = 0; tail[3] = 0xff; tail[4] = 0xff;
+              writeU32BE(tail, 5, (((adlerB << 16) | adlerA) >>> 0));
+              onData(tail.subarray(0, 5));
+              onData(tail.subarray(5, 9));
+              return Promise.resolve();
+            },
+            abort: function () {}
+          };
+        }
+
+        /* Cache pequeno de imagens decodificadas: fatias vizinhas reusam a
+           mesma foto sem decodificar de novo, sem segurar tudo na memória. */
+        function makeDecodeCache(budgetPixels) {
+          var map = {};
+          var order = [];
+          var total = 0;
+          return {
+            get: function (item) {
+              var hit = map[item.id];
+              if (hit) {
+                order.splice(order.indexOf(item.id), 1);
+                order.push(item.id);
+                return Promise.resolve(hit.decoded);
+              }
+              return decodeFile(item.file, item.url).then(function (decoded) {
+                var entry = { decoded: decoded, pixels: item.w * item.h };
+                map[item.id] = entry;
+                order.push(item.id);
+                total += entry.pixels;
+                while (total > budgetPixels && order.length > 1) {
+                  var evictId = order.shift();
+                  var evicted = map[evictId];
+                  delete map[evictId];
+                  total -= evicted.pixels;
+                  evicted.decoded.close();
+                }
+                return decoded;
+              });
+            },
+            dispose: function () {
+              order.forEach(function (id) { if (map[id]) map[id].decoded.close(); });
+              map = {}; order = []; total = 0;
+            }
+          };
+        }
+
+        function setProgress(pct) {
+          var track = $("progress-track");
+          if (pct === null || pct === undefined) {
+            track.hidden = true;
+            $("progress-fill").style.width = "0%";
+          } else {
+            track.hidden = false;
+            $("progress-fill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+          }
+        }
+
+        /* Renderiza um retângulo (fatia) da imagem final num canvas pequeno
+           e copia os pixels para a faixa de linhas que vai para o arquivo. */
+        function renderTileIntoBand(layout, cache, x0, y0, tileW, bandH, band, rowBytes, bpp) {
+          var o = layout.opts;
+          var margin = o.fit === "original" ? 0 : 2;
+          var canvas = document.createElement("canvas");
+          canvas.width = tileW + margin * 2;
+          canvas.height = bandH + margin * 2;
+          var ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return Promise.reject(new Error("O navegador não conseguiu criar a área de desenho."));
+          if (o.bg !== "transparent") {
+            ctx.fillStyle = o.bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          ctx.imageSmoothingEnabled = o.fit !== "original";
+          ctx.imageSmoothingQuality = "high";
+
+          var rx0 = x0 - margin, ry0 = y0 - margin;
+          var rx1 = x0 + tileW + margin, ry1 = y0 + bandH + margin;
+          var intersecting = layout.placements.filter(function (p) {
+            return p.x + p.w > rx0 && p.x < rx1 && p.y + p.h > ry0 && p.y < ry1;
+          });
+
+          var chain = Promise.resolve();
+          intersecting.forEach(function (p) {
+            chain = chain.then(function () {
+              if (cancelled) throw new Error("cancelled");
+              return cache.get(p.item).then(function (decoded) {
+                var ix0 = Math.max(p.x, rx0), iy0 = Math.max(p.y, ry0);
+                var ix1 = Math.min(p.x + p.w, rx1), iy1 = Math.min(p.y + p.h, ry1);
+                var scaleX = p.w / p.item.w, scaleY = p.h / p.item.h;
+                ctx.drawImage(
+                  decoded.source,
+                  (ix0 - p.x) / scaleX, (iy0 - p.y) / scaleY,
+                  (ix1 - ix0) / scaleX, (iy1 - iy0) / scaleY,
+                  ix0 - x0 + margin, iy0 - y0 + margin,
+                  ix1 - ix0, iy1 - iy0
+                );
+              });
+            });
+          });
+
+          return chain.then(function () {
+            var data = ctx.getImageData(margin, margin, tileW, bandH).data;
+            canvas.width = 1;
+            canvas.height = 1;
+            var stride = rowBytes + 1;
+            var r, dest;
+            if (bpp === 4) {
+              for (r = 0; r < bandH; r++) {
+                dest = r * stride + 1 + x0 * 4;
+                band.set(data.subarray(r * tileW * 4, (r + 1) * tileW * 4), dest);
+              }
+            } else {
+              for (r = 0; r < bandH; r++) {
+                dest = r * stride + 1 + x0 * 3;
+                var src = r * tileW * 4;
+                var end = src + tileW * 4;
+                var d = dest;
+                for (var s = src; s < end; s += 4) {
+                  band[d++] = data[s];
+                  band[d++] = data[s + 1];
+                  band[d++] = data[s + 2];
+                }
+              }
+            }
+          });
+        }
+
+        /* Filtro PNG por linha (Sub ou Up, o que comprimir melhor numa
+           amostragem). Sem isso o arquivo de prints ficaria várias vezes
+           maior; com isso, continua sem perda — é só previsão reversível. */
+        function filterBand(band, bandH, rowBytes, bpp, state) {
+          var stride = rowBytes + 1;
+          for (var r = 0; r < bandH; r++) {
+            var rowOff = r * stride;
+            var px = band.subarray(rowOff + 1, rowOff + 1 + rowBytes);
+            var filter = 1;
+            if (state.hasPrev) {
+              var step = Math.max(bpp, Math.floor(rowBytes / 256 / bpp) * bpp);
+              var scoreSub = 0, scoreUp = 0;
+              for (var i = bpp; i < rowBytes; i += step) {
+                var dSub = (px[i] - px[i - bpp]) & 0xff;
+                var dUp = (px[i] - state.prev[i]) & 0xff;
+                scoreSub += dSub < 128 ? dSub : 256 - dSub;
+                scoreUp += dUp < 128 ? dUp : 256 - dUp;
+              }
+              filter = scoreUp <= scoreSub ? 2 : 1;
+            }
+            band[rowOff] = filter;
+            state.spare.set(px);
+            var j;
+            if (filter === 2) {
+              var prev = state.prev;
+              for (j = 0; j < rowBytes; j++) px[j] = (px[j] - prev[j]) & 0xff;
+            } else {
+              for (j = rowBytes - 1; j >= bpp; j--) px[j] = (px[j] - px[j - bpp]) & 0xff;
+            }
+            var oldPrev = state.prev;
+            state.prev = state.spare;
+            state.spare = oldPrev;
+            state.hasPrev = true;
+          }
+        }
+
+        function generateUnlimited(layout) {
+          var W = layout.W, H = layout.H, o = layout.opts;
+          var transparent = o.bg === "transparent";
+          var bpp = transparent ? 4 : 3;
+          var rowBytes = W * bpp;
+          var MAX_BAND_RAW = 16 * 1024 * 1024;
+          var bandH = Math.max(1, Math.min(4096, H, Math.floor(MAX_BAND_RAW / (rowBytes + 1))));
+          var tileW = Math.max(1, Math.min(W, 8192, Math.floor(8000000 / bandH)));
+
+          var parts = [];
+          parts.push(new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]));
+          var ihdr = new Uint8Array(13);
+          writeU32BE(ihdr, 0, W);
+          writeU32BE(ihdr, 4, H);
+          ihdr[8] = 8;                        /* bits por canal */
+          ihdr[9] = transparent ? 6 : 2;      /* RGBA ou RGB */
+          parts.push(pngChunk("IHDR", ihdr));
+
+          var pending = [];
+          var pendingLen = 0;
+          function flushIdat() {
+            if (!pendingLen) return;
+            var data = new Uint8Array(pendingLen);
+            var off = 0;
+            pending.forEach(function (chunk) { data.set(chunk, off); off += chunk.length; });
+            pending = [];
+            pendingLen = 0;
+            parts.push(pngChunk("IDAT", data));
+          }
+          var zlib = createZlibWriter(function (chunk) {
+            pending.push(chunk);
+            pendingLen += chunk.length;
+            if (pendingLen >= 262144) flushIdat();
+          });
+
+          var cache = makeDecodeCache(16000000);
+          var filterState = {
+            prev: new Uint8Array(rowBytes),
+            spare: new Uint8Array(rowBytes),
+            hasPrev: false
+          };
+          var lastYield = performance.now();
+
+          function processBand(y0) {
+            if (y0 >= H) return Promise.resolve();
+            if (cancelled) return Promise.reject(new Error("cancelled"));
+            var curBandH = Math.min(bandH, H - y0);
+            var band = new Uint8Array(curBandH * (rowBytes + 1));
+            var chain = Promise.resolve();
+            for (var x0 = 0; x0 < W; x0 += tileW) {
+              (function (tx, tw) {
+                chain = chain.then(function () {
+                  return renderTileIntoBand(layout, cache, tx, y0, tw, curBandH, band, rowBytes, bpp);
+                });
+              })(x0, Math.min(tileW, W - x0));
+            }
+            return chain.then(function () {
+              if (cancelled) throw new Error("cancelled");
+              filterBand(band, curBandH, rowBytes, bpp, filterState);
+              return zlib.write(band);
+            }).then(function () {
+              var doneRows = y0 + curBandH;
+              var pct = Math.round(doneRows / H * 100);
+              setProgress(pct);
+              setStatus("Montando a imagem única em fatias, sem dividir… " + pct + "% (" +
+                fmtNum(doneRows) + " de " + fmtNum(H) + " linhas)");
+              var now = performance.now();
+              if (now - lastYield > 60) {
+                lastYield = now;
+                return new Promise(function (resolve) { setTimeout(resolve, 0); })
+                  .then(function () { return processBand(y0 + curBandH); });
+              }
+              return processBand(y0 + curBandH);
+            });
+          }
+
+          return processBand(0).then(function () {
+            setStatus("Fechando o arquivo PNG…");
+            return zlib.close();
+          }).then(function () {
+            flushIdat();
+            parts.push(pngChunk("IEND", new Uint8Array(0)));
+            cache.dispose();
+            return {
+              blob: new Blob(parts, { type: "image/png" }),
+              w: W, h: H,
+              storedFallback: zlib.storedFallback
+            };
+          }).catch(function (err) {
+            zlib.abort();
+            cache.dispose();
+            throw err;
+          });
+        }
+
         function fileName(partIndex, partCount, format) {
           var d = new Date();
           var pad = function (n) { return String(n).padStart(2, "0"); };
@@ -1286,15 +1792,23 @@
           $("generate-btn").disabled = true;
           setStatus("Preparando " + items.length + (items.length === 1 ? " imagem" : " imagens") + "…");
 
-          var ranges = initialRanges(layout);
-          var counter = { done: 0, total: items.length };
           var out = [];
-          var chain = Promise.resolve();
-          ranges.forEach(function (range) {
-            chain = chain.then(function () {
-              return renderRange(layout, range[0], range[1], counter, out);
+          var chain;
+          if (layout.opts.mode === "unlimited") {
+            setProgress(0);
+            setStatus("Montando a imagem única em fatias, sem dividir…");
+            chain = generateUnlimited(layout).then(function (res) { out.push(res); });
+          } else {
+            setProgress(null);
+            var ranges = initialRanges(layout);
+            var counter = { done: 0, total: items.length };
+            chain = Promise.resolve();
+            ranges.forEach(function (range) {
+              chain = chain.then(function () {
+                return renderRange(layout, range[0], range[1], counter, out);
+              });
             });
-          });
+          }
 
           chain.then(function () {
             clearResult();
@@ -1303,7 +1817,8 @@
                 blob: res.blob,
                 url: URL.createObjectURL(res.blob),
                 name: fileName(i, out.length, layout.opts.format),
-                w: res.w, h: res.h
+                w: res.w, h: res.h,
+                storedFallback: !!res.storedFallback
               };
             });
             showResult(layout);
@@ -1315,6 +1830,7 @@
             }
           }).then(function () {
             $("overlay").hidden = true;
+            setProgress(null);
             $("generate-btn").disabled = items.length === 0;
           });
         });
@@ -1325,10 +1841,20 @@
             ? "A junção passou do tamanho que o navegador aceita numa imagem só, então saiu em " +
               resultParts.length + " partes — todas na resolução original, sem reduzir nada. " +
               "Juntas, elas formam os " + fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px."
-            : fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px · " +
-              (layout.opts.format === "png"
-                ? "PNG sem perda de qualidade."
-                : layout.opts.format.toUpperCase() + " em qualidade máxima.");
+            : layout.opts.mode === "unlimited"
+              ? "Imagem única de " + fmtNum(layout.W) + " × " + fmtNum(layout.H) +
+                " px, sem dividir e sem perda de qualidade (PNG)." +
+                (Math.max(layout.W, layout.H) > 16384
+                  ? " Se a galeria ou o WhatsApp não abrirem uma imagem desse tamanho, envie como documento, " +
+                    "abra no computador ou gere de novo no modo original em partes (submenu “Trocar modo”)."
+                  : "") +
+                (resultParts[0] && resultParts[0].storedFallback
+                  ? " Este navegador não tem o compressor interno, então o arquivo saiu bem maior que o normal — a qualidade é a mesma."
+                  : "")
+              : fmtNum(layout.W) + " × " + fmtNum(layout.H) + " px · " +
+                (layout.opts.format === "png"
+                  ? "PNG sem perda de qualidade."
+                  : layout.opts.format.toUpperCase() + " em qualidade máxima.");
 
           var holder = $("result-parts");
           holder.innerHTML = "";
@@ -1336,9 +1862,27 @@
           resultParts.forEach(function (part, i) {
             var card = document.createElement("div");
             card.className = "part";
-            var img = document.createElement("img");
-            img.src = part.url;
-            img.alt = multi ? "Parte " + (i + 1) + " da imagem longa gerada" : "Imagem longa gerada";
+            function noPreview() {
+              var box = document.createElement("div");
+              box.className = "no-preview";
+              var strong = document.createElement("strong");
+              strong.textContent = fmtNum(part.w) + " × " + fmtNum(part.h) + " px";
+              box.appendChild(strong);
+              box.appendChild(document.createTextNode(
+                "Imagem gigante demais para a prévia do navegador — baixe o arquivo para ver."));
+              return box;
+            }
+            var img;
+            if (Math.max(part.w, part.h) > 32767 || part.w * part.h > 100000000) {
+              img = noPreview();
+            } else {
+              img = document.createElement("img");
+              img.src = part.url;
+              img.alt = multi ? "Parte " + (i + 1) + " da imagem longa gerada" : "Imagem longa gerada";
+              img.addEventListener("error", function () {
+                if (img.parentNode) img.parentNode.replaceChild(noPreview(), img);
+              });
+            }
             var meta = document.createElement("div");
             meta.className = "meta";
             var strong = document.createElement("strong");
@@ -1352,7 +1896,8 @@
             dl.download = part.name;
             dl.innerHTML =
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/></svg>' +
-              (multi ? "Baixar parte " + (i + 1) : "Baixar imagem");
+              (multi ? "Baixar parte " + (i + 1)
+                : layout.opts.mode === "unlimited" ? "Baixar imagem única" : "Baixar imagem");
             card.appendChild(img);
             card.appendChild(meta);
             card.appendChild(dl);
@@ -1373,7 +1918,9 @@
 
           $("result").hidden = false;
           $("result").scrollIntoView({ behavior: "smooth", block: "start" });
-          toast(multi ? "Pronto: " + resultParts.length + " partes geradas." : "Pronto: imagem longa gerada.");
+          toast(multi ? "Pronto: " + resultParts.length + " partes geradas."
+            : layout.opts.mode === "unlimited" ? "Pronto: imagem única gerada, sem dividir."
+            : "Pronto: imagem longa gerada.");
         }
 
         $("share-btn").addEventListener("click", function () {
