@@ -128,6 +128,54 @@
         clip: rect(0 0 0 0); white-space: nowrap;
       }
 
+      /* ---------- lotes de upload (contornar o limite de 100 por seleção) ---------- */
+      .batch-box {
+        margin-top: 14px;
+        border: 1.5px solid var(--line); border-radius: var(--radius);
+        background: var(--surface); padding: 16px;
+      }
+      .batch-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+      .batch-head .batch-intro { flex: 1 1 280px; min-width: 0; }
+      .batch-box h2 { font-size: 1.05rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .batch-box .batch-sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+      .batch-box .batch-sub strong { color: var(--ink); }
+      .batch-total {
+        flex: none; font-family: "JetBrains Mono", monospace; font-weight: 700;
+        font-size: 0.85rem; border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 7px 13px; background: var(--surface-2);
+      }
+      .batch-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px; margin-top: 14px;
+      }
+      @media (min-width: 640px) {
+        .batch-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      }
+      .batch-slot {
+        text-align: left; min-height: 76px;
+        border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--surface); color: var(--ink);
+        padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
+      }
+      .batch-slot:hover { border-color: var(--accent); }
+      .batch-slot .slot-num {
+        font-family: "JetBrains Mono", monospace; font-weight: 700;
+        font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--muted);
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      }
+      .batch-slot .slot-count { font-weight: 800; font-size: 1.08rem; line-height: 1.25; }
+      .batch-slot .slot-status { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+      .batch-slot.is-filled { background: var(--surface-2); border-color: var(--accent); }
+      .batch-slot.is-next { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+      .slot-next-tag {
+        background: var(--lime); color: #17201a; border-radius: 999px;
+        padding: 1px 8px; font-family: "Archivo", sans-serif;
+        font-size: 0.68rem; font-weight: 800; letter-spacing: 0; text-transform: none;
+      }
+      .batch-slot .slot-check { width: 16px; height: 16px; color: var(--accent); flex: none; }
+      .batch-note { color: var(--muted); font-size: 0.87rem; margin: 12px 0 0; }
+
       /* ---------- toolbar / list ---------- */
       .toolbar {
         display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
@@ -453,7 +501,7 @@
     <main class="wrap">
       <header class="intro">
         <h1>Junte várias imagens numa só, <span class="hl">bem longa</span>.</h1>
-        <p>Selecione prints ou fotos do celular, ajuste a ordem e gere uma única imagem comprida — na resolução original de cada foto, sem compressão e sem limite de altura: pode juntar 15, 40, 100 imagens numa só.</p>
+        <p>Selecione prints ou fotos do celular, ajuste a ordem e gere uma única imagem comprida — na resolução original de cada foto, sem compressão e sem limite de altura: pode juntar 15, 40, 100 ou até 1.000 imagens numa só, usando os 10 lotes de upload abaixo.</p>
         <div class="badges">
           <span class="badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18" opacity="0"/><path d="M8 3h8M8 21h8M12 3v18"/><path d="m8.5 6.5 3.5-3.5 3.5 3.5M8.5 17.5l3.5 3.5 3.5-3.5"/></svg>
@@ -489,13 +537,23 @@
               <path d="M74 30h34M74 52h34" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.5"/>
             </svg>
             <strong>Selecionar imagens</strong>
-            <span id="dropzone-hint">Toque para abrir a galeria e escolher quantas quiser. No computador, também dá para arrastar os arquivos para cá ou colar com Ctrl+V.</span>
+            <span id="dropzone-hint">Toque para abrir a galeria — o celular deixa escolher até 100 fotos por vez; para passar disso, use os 10 lotes logo abaixo. No computador, também dá para arrastar os arquivos para cá ou colar com Ctrl+V.</span>
             <span class="cta">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg>
               Abrir galeria
             </span>
           </button>
-          <input class="sr-only" type="file" id="file-input" accept="image/*" multiple aria-label="Selecionar imagens" />
+          <section class="batch-box" aria-labelledby="batch-title">
+            <div class="batch-head">
+              <div class="batch-intro">
+                <h2 id="batch-title">10 lotes de upload — teste de stress</h2>
+                <p class="batch-sub">O celular limita cada seleção a <strong>100 fotos</strong>, mas cada lote abre a galeria de novo e soma na mesma lista, na ordem em que você adicionar: <strong>10 lotes × 100 = até 1.000 fotos</strong> numa imagem só.</p>
+              </div>
+              <span class="batch-total" id="batch-total">0 fotos no total</span>
+            </div>
+            <div class="batch-grid" id="batch-grid"></div>
+            <p class="batch-note">Para forçar o teste, vale repetir as mesmas 100 fotos em vários lotes. Tocar num lote já usado adiciona mais fotos a ele. Com centenas de prints, gerar pode demorar e o arquivo final fica bem grande — é justamente o stress.</p>
+          </section>
 
           <div class="toolbar" id="toolbar" hidden>
             <span class="count" id="toolbar-count"></span>
@@ -745,14 +803,17 @@
 
         var MAX_DIM = 32767;          /* maior lado que os navegadores aceitam num canvas */
         var MAX_AREA = 100000000;     /* teto prudente de pixels por imagem gerada */
-        var items = [];               /* {id, file, url, name, w, h, size} */
+        var items = [];               /* {id, file, url, name, w, h, size, batch} */
         var nextId = 1;
+        var BATCH_COUNT = 10;         /* lotes de upload: 10 seleções de até 100 = até 1.000 fotos */
+        var batchInputs = [];         /* um <input type=file> para cada lote */
+        var batchSlots = [];          /* referências aos botões de cada lote */
+        var addChain = Promise.resolve(); /* fila: lotes entram na ordem, sem embaralhar */
         var resultParts = [];         /* {blob, url, name, w, h} */
         var cancelled = false;
         var toastTimer = null;
 
         var $ = function (id) { return document.getElementById(id); };
-        var fileInput = $("file-input");
         var dropzone = $("dropzone");
         var listEl = $("img-list");
         var stripEl = $("strip");
@@ -827,7 +888,11 @@
         }
 
         /* ---------------- adicionar arquivos ---------------- */
-        function addFiles(fileList) {
+        /* Cada lote é uma seleção separada (o celular limita a 100 por vez),
+           mas tudo soma na mesma lista. A fila garante que, mesmo tocando no
+           próximo lote enquanto o anterior ainda carrega, a ordem final é a
+           ordem em que os lotes foram selecionados. */
+        function addFiles(fileList, batch) {
           var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
             return !f.type || f.type.indexOf("image/") === 0;
           });
@@ -835,7 +900,14 @@
             toast("Nenhuma imagem válida foi selecionada.");
             return Promise.resolve();
           }
+          var run = function () { return addFilesNow(files, batch || nextBatch()); };
+          addChain = addChain.then(run, run);
+          return addChain;
+        }
+
+        function addFilesNow(files, batch) {
           var failed = [];
+          var added = 0;
           var chain = Promise.resolve();
           files.forEach(function (file) {
             chain = chain.then(function () {
@@ -846,8 +918,10 @@
                 if (!w || !h) throw new Error("decode");
                 items.push({
                   id: nextId++, file: file, url: url,
-                  name: file.name || "imagem", w: w, h: h, size: file.size
+                  name: file.name || "imagem", w: w, h: h, size: file.size,
+                  batch: batch
                 });
+                added += 1;
               }).catch(function () {
                 URL.revokeObjectURL(url);
                 failed.push(file.name || "imagem");
@@ -858,10 +932,119 @@
             render();
             if (failed.length) {
               toast("Não consegui abrir: " + failed.join(", ") + ". Formato talvez não suportado pelo navegador.");
-            } else if (files.length) {
-              toast(files.length === 1 ? "Imagem adicionada." : files.length + " imagens adicionadas.");
+            } else if (added) {
+              var msg = "Lote " + batch + ": " + added +
+                (added === 1 ? " imagem adicionada" : " imagens adicionadas") +
+                " · total de " + fmtNum(items.length) + ".";
+              var next = firstEmptyBatch();
+              if (added >= 100 && next) {
+                msg += " Bateu o limite de 100 da seleção — toque no lote " + next + " para continuar.";
+              }
+              toast(msg);
             }
           });
+        }
+
+        /* ---------------- lotes de upload ---------------- */
+        function batchCount(n) {
+          var c = 0;
+          items.forEach(function (it) { if (it.batch === n) c += 1; });
+          return c;
+        }
+        function firstEmptyBatch() {
+          for (var n = 1; n <= BATCH_COUNT; n++) {
+            if (batchCount(n) === 0) return n;
+          }
+          return 0;
+        }
+        function nextBatch() {
+          /* próximo lote vazio; se os 10 já têm fotos, continua no último */
+          return firstEmptyBatch() || BATCH_COUNT;
+        }
+        function openBatch(n) {
+          if (batchInputs[n - 1]) batchInputs[n - 1].click();
+        }
+
+        function buildBatchUI() {
+          var grid = $("batch-grid");
+          for (var n = 1; n <= BATCH_COUNT; n++) {
+            (function (batch) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "batch-slot";
+              btn.id = "batch-slot-" + batch;
+
+              var num = document.createElement("span");
+              num.className = "slot-num";
+              var numText = document.createElement("span");
+              numText.textContent = "Lote " + batch;
+              var tag = document.createElement("span");
+              tag.className = "slot-next-tag";
+              tag.textContent = "próximo";
+              var check = document.createElement("span");
+              check.className = "slot-check";
+              check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+              num.appendChild(numText);
+              num.appendChild(tag);
+              num.appendChild(check);
+
+              var count = document.createElement("span");
+              count.className = "slot-count";
+              var status = document.createElement("span");
+              status.className = "slot-status";
+
+              btn.appendChild(num);
+              btn.appendChild(count);
+              btn.appendChild(status);
+
+              var input = document.createElement("input");
+              input.className = "sr-only";
+              input.type = "file";
+              input.accept = "image/*";
+              input.multiple = true;
+              input.id = "batch-input-" + batch;
+              input.setAttribute("aria-label", "Selecionar imagens do lote " + batch);
+              input.addEventListener("change", function () {
+                addFiles(input.files, batch);
+                input.value = "";
+              });
+
+              btn.addEventListener("click", function () { openBatch(batch); });
+
+              grid.appendChild(btn);
+              grid.appendChild(input);
+              batchInputs[batch - 1] = input;
+              batchSlots[batch - 1] = {
+                button: btn, count: count, status: status, tag: tag, check: check
+              };
+            })(n);
+          }
+        }
+
+        function updateBatchUI() {
+          if (!batchSlots.length) return;
+          var next = firstEmptyBatch();
+          batchSlots.forEach(function (slot, i) {
+            var batch = i + 1;
+            var c = batchCount(batch);
+            var isNext = batch === next;
+            slot.button.classList.toggle("is-filled", c > 0);
+            slot.button.classList.toggle("is-next", isNext);
+            slot.tag.hidden = !isNext;
+            slot.check.hidden = c === 0;
+            slot.count.textContent = c === 0 ? "Vazio"
+              : fmtNum(c) + (c === 1 ? " foto" : " fotos");
+            slot.status.textContent = c === 0
+              ? "Toque para selecionar até 100"
+              : "Toque para adicionar mais";
+            slot.button.setAttribute("aria-label",
+              "Lote " + batch + " de " + BATCH_COUNT + ": " +
+              (c === 0 ? "vazio" : fmtNum(c) + (c === 1 ? " foto" : " fotos")) +
+              ". Toque para selecionar até 100 fotos" +
+              (c > 0 ? " e adicionar a este lote" : "") + ".");
+          });
+          $("batch-total").textContent =
+            fmtNum(items.length) + (items.length === 1 ? " foto no total" : " fotos no total");
         }
 
         /* ---------------- layout da junção ---------------- */
@@ -928,6 +1111,7 @@
           clearResult();
           renderList();
           renderPreview();
+          updateBatchUI();
         }
 
         function renderList() {
@@ -981,8 +1165,13 @@
           });
           $("toolbar").hidden = items.length === 0;
           $("empty-note").hidden = items.length > 0;
+          var batchesUsed = 0;
+          for (var b = 1; b <= BATCH_COUNT; b++) {
+            if (batchCount(b) > 0) batchesUsed += 1;
+          }
           $("toolbar-count").textContent =
-            items.length + (items.length === 1 ? " imagem" : " imagens");
+            fmtNum(items.length) + (items.length === 1 ? " imagem" : " imagens") +
+            (batchesUsed > 1 ? " · " + batchesUsed + " de " + BATCH_COUNT + " lotes" : "");
         }
 
         function iconBtn(kind, svg, label, index) {
@@ -1148,12 +1337,10 @@
         listEl.addEventListener("pointercancel", endDrag);
 
         /* ---------------- seleção de arquivos ---------------- */
-        dropzone.addEventListener("click", function () { fileInput.click(); });
-        $("add-more").addEventListener("click", function () { fileInput.click(); });
-        fileInput.addEventListener("change", function () {
-          addFiles(fileInput.files);
-          fileInput.value = "";
-        });
+        buildBatchUI();
+        /* o botão grande e o "Adicionar mais" abrem o próximo lote vazio */
+        dropzone.addEventListener("click", function () { openBatch(nextBatch()); });
+        $("add-more").addEventListener("click", function () { openBatch(nextBatch()); });
         ["dragenter", "dragover"].forEach(function (evt) {
           dropzone.addEventListener(evt, function (ev) {
             ev.preventDefault();
